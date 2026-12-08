@@ -15,8 +15,7 @@ cocagne:
     35409: 26 # 8 rue Lissignol 1201 Genève
     35408: 25 # 1A bd d'Ivoy 1205 Genève
     35407: 5  # 3 ch. du 23 Août 1205 Genève
-    35406: 19 # 3 rue Verte 1205 Genève
-    35405: 18 # 21 rue Lina-Stern 1227 Vernets | Case27
+    35406: 18 # 21 rue Lina Stern 1227 Vernets | Case27
     35404: 24 # 7 bd Carl-Vogt 1205 Genève
     35403: 47 # 15 av. des Tilleuls 1203 Genève
     35402: 34 # 7 rue Soubeyran 1203 Genève
@@ -31,8 +30,7 @@ cocagne:
     34071: 31 # 29 rue du Fort-Barreau 1201 Genève
     34070: 32 # 3 rue du Midi 1201 Genève
     34047: 28 # 41 rue Plantamour 1201 Genève
-    34046: 35 # 6 ch. Galiffe 1201 Genève
-    34045: 20 # 18 av. Dumas 1206 Genève
+    34046: 35 # 6 ch. Annie-Jiagge 1201 Genève
     34044: 22 # 15 ch. de Roches 1208 Genève
     34043: 45 # 2 quai du Cheval-Blanc 1227 Carouge
     34042: 11 # 7 Vieux Lully 1233 Bernex
@@ -52,6 +50,9 @@ cocagne:
     33579: 42 # 36 rue Sonnex 1218 Le Grand-Saconnex
     33578: 37 # 158 rte d'Aïre 1219 Aïre
     33577: 48 # 12 ch. de la Verseuse 1219 Le Lignon
+    39465: 19 # 28 rue Jean-Violette 1205 Genève
+    35405: 20 # 18 av. Dumas 1206 Genève
+    39562: 50 # 10 ch. du Bois-Ecard 1228 Plan-les-Ouates
 
 touviere:
   store_id: 34 # Auteur
