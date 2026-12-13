@@ -25,8 +25,11 @@ registry:
 # Configure builder setup.
 builder:
   arch: arm64
-  args:
-    RUBY_VERSION: <%= File.read('.ruby-version').strip %>
+  <% if ENV["GITHUB_ACTIONS"] == "true" %>
+  cache:
+    type: gha
+    options: mode=max,scope=locali-ge-arm64
+  <% end %>
 
 # Inject ENV variables into containers (secrets come from .kamal/secrets).
 #

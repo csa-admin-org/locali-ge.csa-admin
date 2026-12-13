@@ -50,7 +50,7 @@ in `config/mapping.yml`.
 ## Deploy and secrets
 
 - Production deploys from `main` after Tests is green via
-  `.github/workflows/deploy.yml` (`ubuntu-24.04-arm`, Kamal on `isle.thibaud.gg`).
+  `.github/workflows/deploy.yml` (`ubuntu-26.04-arm`, Kamal on `isle.thibaud.gg`).
 - GitHub Environment `production` holds the Kamal secrets. Sync a local
   `.env.production` with `.workbench/scripts/sync_production_env_secrets.sh`. That
   env file is gitignored. Leave `KAMAL_SSH_PRIVATE_KEY` as a GitHub secret only.

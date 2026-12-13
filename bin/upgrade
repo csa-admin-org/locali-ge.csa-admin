@@ -1,0 +1,72 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "English"
+require "fileutils"
+
+APP_ROOT = File.expand_path("..", __dir__)
+
+def system!(*, **)
+  system(*, **, exception: true)
+end
+
+def frozen_bundle_check!(env = {})
+  # `bundle check` exits 16 when the lockfile no longer matches, and 1 when the
+  # locked gems are not installed yet. Only the missing-gems case may install;
+  # a drifted lockfile must fail without being rewritten.
+  env = env.merge("BUNDLE_FROZEN" => "true")
+  return if system(env, "mise", "exec", "--", "bundle", "check")
+  return system!(env, "mise", "exec", "--", "bundle", "install") if $CHILD_STATUS.exitstatus == 1
+
+  exit $CHILD_STATUS.exitstatus
+end
+
+def mise_ruby_version
+  File.read("mise.toml")[/^ruby\s*=\s*"([^"]+)"/, 1] or
+    abort "Could not read ruby version from mise.toml"
+end
+
+def sync_dockerfile_ruby!
+  ruby = mise_ruby_version
+  path = "Dockerfile"
+  contents = File.read(path)
+
+  abort "Could not find ARG RUBY_VERSION in #{path}" unless contents.match?(/^ARG RUBY_VERSION=/)
+
+  updated = contents.sub(/^ARG RUBY_VERSION=.*$/, "ARG RUBY_VERSION=#{ruby}")
+  if updated == contents
+    puts "#{path} RUBY_VERSION already #{ruby}"
+  else
+    File.write(path, updated)
+    puts "Synced #{path} RUBY_VERSION → #{ruby}"
+  end
+end
+
+if File.expand_path($PROGRAM_NAME) == File.expand_path(__FILE__)
+  FileUtils.chdir APP_ROOT do
+    # Update local toolchain and dependency lockfile.
+    # Review the diff afterward — this is intentionally non-conservative.
+
+    puts "== Updating mise =="
+    system! "mise", "self-update", "-y"
+
+    puts "\n== Upgrading mise tools =="
+    system! "mise", "upgrade", "--bump"
+
+    puts "\n== Syncing Dockerfile Ruby version =="
+    sync_dockerfile_ruby!
+
+    puts "\n== Updating bundler =="
+    # First, so the gem update below runs on that version, not the one that started this script.
+    system! "mise", "exec", "--", "bundle", "update", "--bundler"
+
+    puts "\n== Updating gems =="
+    system! "mise", "exec", "--", "bundle", "update", "--all"
+
+    puts "\n== Checking lockfile (frozen) =="
+    frozen_bundle_check!
+
+    puts "\n== Scanning for vulnerabilities =="
+    system! "mise", "exec", "--", "osv-scanner", "scan", "source", "-r", "."
+  end
+end
