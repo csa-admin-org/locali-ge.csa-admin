@@ -47,11 +47,10 @@ if File.expand_path($PROGRAM_NAME) == File.expand_path(__FILE__)
     # Update local toolchain and dependency lockfile.
     # Review the diff afterward — this is intentionally non-conservative.
 
-    puts "== Updating mise =="
-    system! "mise", "self-update", "-y"
-
-    puts "\n== Upgrading mise tools =="
-    system! "mise", "upgrade", "--bump"
+    # mise itself and the global tools are upgraded by the weekly setup check,
+    # so only this project's own mise.toml tools are upgraded here.
+    puts "== Upgrading project mise tools =="
+    system! "mise", "upgrade", "--bump", "--no-global"
 
     puts "\n== Syncing Dockerfile Ruby version =="
     sync_dockerfile_ruby!
